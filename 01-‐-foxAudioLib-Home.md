@@ -1,4 +1,4 @@
-Welcome to the foxAudioLib wiki!
+# Welcome to the foxAudioLib wiki!
 foxAudiolib is a GO (golang) library for the implementation of Audio DSP for Music playback. The vision is that the library is simple to use, and reasonably fast. It is not intended to be fully comprehensive and cover every conceivable use-case.
 
 Initially it is being built to support a LMS (aka (Squeezebox Server) plugin for DSP that will slot into the audio transcoding chain.
