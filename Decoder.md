@@ -3,18 +3,20 @@ The decoder is designed to run in 2 stages.
 Initialise
 Will read the header based upon the file type and source (File, stdin, Stream), and populate data in this structure
 
-`type AudioDecoder struct {`
-	`SampleRate  int`
-	`BitDepth    int`
-	`NumChannels int`
-	`Size        uint32 // Size of the audio data`
-	`Type        string`
-	`Filename    string // Added for file reading`
-	`WavDecoder  *foxWavReader.WavReader`
-	`FrameSample int`
-	`DebugFunc   func(string) // enables the use of an external debug function supplied at the application level - expect to use foxLog`
+<code>
+type AudioDecoder struct {
+	SampleRate  int`
+	BitDepth    int
+	NumChannels int
+	Size        uint32 // Size of the audio data
+	Type        string
+	Filename    string // Added for file reading
+	WavDecoder  *foxWavReader.WavReader
+	FrameSample int
+	DebugFunc   func(string) // enables the use of an external debug function supplied at the application level - expect to use foxLog
 
-`}`
+}
+</code>
 
 As the code is alpha the structure is subject to change.
 * SampleRate - SampleRate of the incoming stream
