@@ -18,7 +18,7 @@ type AudioDecoder struct {
 }
 </code>
 
-As the code is alpha the structure is subject to change.
+
 * SampleRate - SampleRate of the incoming stream
 * BitDepth - Bit Depth of the incoming stream
 * NumChannels - Number of Audio Channels in the incoming stream, not to be conflated with Go Channels
@@ -29,3 +29,5 @@ As the code is alpha the structure is subject to change.
 * WavDecoder - assign the decoder to be used. At the moment I am not sure whether to have a different field for each decoder type or one generic one.
 * FrameSample - Size of a single sample across multiple channels taking into account the BitDepth
 * DebugFunc - Function used for Debugging. It is therefore possible to use different debug loggers and the default one, which only prints to screen.
+
+**NB: the code is alpha, so the structure is subject to change**
