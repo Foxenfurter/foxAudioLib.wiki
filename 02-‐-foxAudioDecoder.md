@@ -39,7 +39,8 @@ type AudioDecoder struct {
 
 ## Example usage:
 
-```package examplePackage
+```
+package examplePackage
 
 import (
 "fmt"
@@ -53,6 +54,7 @@ myDecoder := &foxAudioDecoder.AudioDecoder{
 		Type: "Wav",
 	}
 	fmt.Println("Test: Decoding input file... ", myDecoder .Filename)
+//*** Initialise HERE! ***
 	err := myDecoder.Initialise()
 	if err != nil {
 		println("Test: Error initializing AudioDecoder: %v", err)
