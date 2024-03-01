@@ -52,7 +52,7 @@ foxAudioDecoder "github.com/Foxenfurter/foxAudioLib/foxAudioDecoder"
 //Incomplete function,  used for illustration
 func example() {
 myDecoder := &foxAudioDecoder.AudioDecoder{
-		Filename: "C:\\Users\\jonat\\Music\\Resolution\\Pencil_24192.wav",
+		Filename: "E:\\AudioTestFiles\\Resolution\\Pencil_24192.wav",
 		Type: "Wav",
 	}
 	fmt.Println("Test: Decoding input file... ", myDecoder .Filename)
