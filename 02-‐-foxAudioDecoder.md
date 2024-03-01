@@ -37,7 +37,7 @@ type AudioDecoder struct {
 
 **NB: the code is alpha, so the structure is subject to change**
 
-Example usage:
+## Example usage:
 
 ```package examplePackage
 
