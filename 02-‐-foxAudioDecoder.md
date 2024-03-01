@@ -1,6 +1,8 @@
 ## Overview
 The decoder is designed to run in 2 stages. The Initialise process is deliberately separated from the Decoding process as this will allow the Header to be read as part of the setup and the Decoder to be run in the body of the code and therefore take advantage of GO's channels and pipeline architecture.
 
+**NB: the code is alpha, so the structure is subject to change**
+
 ## Initialise
 Will read the header based upon the file type and source (File, stdin, Stream), and populate data in this structure
 ```
@@ -36,7 +38,6 @@ type AudioDecoder struct {
 * FrameSample - Size of a single sample across multiple channels taking into account the BitDepth
 * DebugFunc - Function used for Debugging. It is therefore possible to use different debug loggers and the default one, which only prints to screen.
 
-**NB: the code is alpha, so the structure is subject to change**
 
 ## Example usage:
 
@@ -76,5 +77,15 @@ ThrottleLoaderChannel initial versions of the decoder had issues with buffering,
 
 ## Example Usage
 
-
+```
+\\ continued from previous example
+var WG sync.WaitGroup
+	DecodedSamplesChannel := make(chan [][]float64, 10000)
+	WG.Add(1)
+	go func() {
+		defer WG.Done()
+		myDecoder.DecodeSamples(DecodedSamplesChannel, nil)
+	}()
+\\ Rest of Function...
+```
 
