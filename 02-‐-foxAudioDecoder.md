@@ -33,8 +33,8 @@ type AudioDecoder struct {
 **NB: the code is alpha, so the structure is subject to change**
 
 Example usage:
-<code>'''
-package examplePackage
+
+```package examplePackage
 
 import (
 "fmt"
@@ -54,5 +54,5 @@ myDecoder := &foxAudioDecoder.AudioDecoder{
 	}
 //... Rest of function
 }
-'''</code>
+```
 
