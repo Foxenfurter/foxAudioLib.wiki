@@ -2,6 +2,9 @@ The decoder is designed to run in 2 stages.
 
 Initialise
 Will read the header based upon the file type and source (File, stdin, Stream), and populate data in this structure
+Associated Structure: AudioDecoder
+Parameters: None
+Returns: Error
 
 ```
 type AudioDecoder struct {
