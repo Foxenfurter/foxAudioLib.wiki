@@ -3,7 +3,7 @@ The decoder is designed to run in 2 stages.
 Initialise
 Will read the header based upon the file type and source (File, stdin, Stream), and populate data in this structure
 
-<code>
+```
 type AudioDecoder struct {
 	SampleRate  int`
 	BitDepth    int
@@ -16,7 +16,7 @@ type AudioDecoder struct {
 	DebugFunc   func(string) // enables the use of an external debug function supplied at the application level - expect to use foxLog
 
 }
-</code>
+```
 
 
 * SampleRate - SampleRate of the incoming stream
