@@ -1,4 +1,5 @@
-The decoder is designed to run in 2 stages.
+## Overview
+The decoder is designed to run in 2 stages. The Initialise process is deliberately separated from the Decoding process as this will allow the Header to be read as part of the setup and the Decoder to be run in the body of the code and therefore take advantage of GO's channels and pipeline architecture.
 
 ## Initialise
 Will read the header based upon the file type and source (File, stdin, Stream), and populate data in this structure
@@ -62,4 +63,18 @@ myDecoder := &foxAudioDecoder.AudioDecoder{
 //... Rest of function
 }
 ```
+
+## DecodeSamples
+Will call a lower level decoder (e.g. Wav ) and run independently of the Header. It is designed to operate in a pipelined Structure.
+```
+Associated Structure: AudioDecoder
+Parameters: DecodedSamplesChannel chan [][]float64, ThrottleLoaderChannel chan time.Duration
+Returns: Error
+```
+**DecodedSamplesChannel **is the GO Channel used to send Decoded Samples ([][]float64 - which means 1-n audio channels) to downstream processes. To take advantage of GO features this Channel should be buffered for example with a value of 1000, this will allow the load to continue without being held up by slower downstream processes.
+ThrottleLoaderChannel initial versions of the decoder had issues with buffering, where portions of the buffer were being overwritten before down-stream processes had read them. The ThrottleLoaderChannel was used to apply back-pressure to the loader in the form of a delay to apply before iterating. It is not required in the current version of the loader, but has been left in place for potential future file types. The code will function if a nil value is supplied.
+
+## Example Usage
+
+
 
