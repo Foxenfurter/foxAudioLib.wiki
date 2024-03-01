@@ -31,3 +31,27 @@ type AudioDecoder struct {
 * DebugFunc - Function used for Debugging. It is therefore possible to use different debug loggers and the default one, which only prints to screen.
 
 **NB: the code is alpha, so the structure is subject to change**
+
+Example usage:
+<code>
+package examplePackage
+
+import (
+"fmt"
+foxAudioDecoder "github.com/Foxenfurter/foxAudioLib/foxAudioDecoder"
+)
+
+//Incomplete function,  used for illustration
+func example() {
+myDecoder := &foxAudioDecoder.AudioDecoder{
+		Filename: "C:\\Users\\jonat\\Music\\Resolution\\Pencil_24192.wav",
+		Type: "Wav",
+	}
+	fmt.Println("Test: Decoding input file... ", myDecoder .Filename)
+	err := myDecoder.Initialise()
+	if err != nil {
+		println("Test: Error initializing AudioDecoder: %v", err)
+	}
+//... Rest of function
+}
+</code>
