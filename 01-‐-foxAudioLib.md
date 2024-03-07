@@ -17,8 +17,8 @@ Features
 * Apply additional filers for overall gain, channel specific gain (balance), delay, and "wideness"
 * Gapless playback
 
-```plantuml
-@startuml
+```mermaid
+sequenceDiagram
 Arguments-> Setup : Read Arguments
 Setup -> Decoder : Identify Decoder
 Decoder -> Setup : Read signal Header
