@@ -31,5 +31,4 @@ ConfigBuilder -> ConfigBuilder : Create PEQ Impulse for each Config
 ConfigBuilder -> Decoder : Load FIR Filter 
 ConfigBuilder -> Resampler : Resample & Normalise FIR Filter
 ConfigBuilder -> ConfigBuilder : Merge PEQ & FIR Filters 
-@enduml
 ```
