@@ -33,6 +33,7 @@ ConfigBuilder -> Resampler : Resample & Normalise FIR Filter
 ConfigBuilder -> ConfigBuilder : Merge PEQ & FIR Filters 
 ```
 
+## Channel Level Filters 
 How does config work at the Audio Channel level
 The old C# processor assumed either mono or stereo audio as the only options. It should be possible to improve on this but it will add complexity.
 
