@@ -32,3 +32,39 @@ ConfigBuilder -> Decoder : Load FIR Filter
 ConfigBuilder -> Resampler : Resample & Normalise FIR Filter
 ConfigBuilder -> ConfigBuilder : Merge PEQ & FIR Filters 
 ```
+
+How does config work at the Audio Channel level
+The old C# processor assumed either mono or stereo audio as the only options. It should be possible to improve on this but it will add complexity.
+
+Pre-requisite
+The number of audio channels in the signal is known.
+Any FIR Filters loaded will have been resampled to the input Signal Sampling Rate
+
+Step 1 - create a PEQ Filter object for each channel
+Step 2 - create a convolver object for each channel
+Step 3 - read the DSP Configuration and get the PEQ Filters
+  if there is only 1 PEQ Filter and 2 or more Audio Channels then apply the PEQ filter to Channels 1 & 2
+  otherwise map each PEQ Filter to its corresponding Audio Channel - stop the mapping when the max number of Audio Channels or PEQ Filters is reached
+  NB the same logic should be used for channel specific delay or gain (balance)
+Step 4 - Apply the FIR filter
+  if there is only one FIR filter and it is a mono file and 2 or more Audio Channels then apply the FIR filter to Channels 1 & 2
+  if there is only one FIR filter and it is a stereo file and only 1 Audio Channels then apply the Left FIR filter to Channel 1
+  if there is only one FIR filter and it is a stereo file and 2 or more Audio Channels then apply the Left FIR filter to Channels 1 & Right to Channel 2
+  otherwise map each FIR Filter to its corresponding Audio Channel - stop the mapping when the max number of Audio Channels or FIR Filters is reached
+Step 5 - Merge PEQ and FIR Filters
+ For each Audio Channel test whether a PEQ Filter and FIR Filter have been applied
+  if there is no filter of either type for the Channel then the Audio Processor convolver impulse should be empty
+  if there is a PEQ filter but no FIR Filter then the PEQ Filter will be saved as the Channel Impulse for use in the Audio Processor convolver 
+  if there is a FIR filter but no PEQ Filter then the FIR Filter will be saved as the Channel Impulse for use in the Audio Processor convolver 
+  if there are both filters present, then the FIR Filter will be convolved with the PEQ Filter and the merged filter will be saved as the Channel Impulse for use in the Audio Processor convolver 
+
+
+
+
+
+
+ 
+
+
+
+
