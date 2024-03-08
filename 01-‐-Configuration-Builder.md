@@ -41,23 +41,23 @@ The number of audio channels in the signal is known.
 Any FIR Filters loaded will have been resampled to the input Signal Sampling Rate
 
 Step
-1. - create a PEQ Filter object for each channel
-1. - create a convolver object for each channel
-1. - read the DSP Configuration and get the PEQ Filters
-1.   if there is only 1 PEQ Filter and 2 or more Audio Channels then apply the PEQ filter to Channels 1 & 2
-1.   otherwise map each PEQ Filter to its corresponding Audio Channel - stop the mapping when the max number of Audio Channels or PEQ Filters is reached
-1.   NB the same logic should be used for channel specific delay or gain (balance)
-1. - Apply the FIR filter
-1.   if there is only one FIR filter and it is a mono file and 2 or more Audio Channels then apply the FIR filter to Channels 1 & 2
-1.   if there is only one FIR filter and it is a stereo file and only 1 Audio Channels then apply the Left FIR filter to Channel 1
-1.   if there is only one FIR filter and it is a stereo file and 2 or more Audio Channels then apply the Left FIR filter to Channels 1 & Right to Channel 2
-1.   otherwise map each FIR Filter to its corresponding Audio Channel - stop the mapping when the max number of Audio Channels or FIR Filters is reached
-1. - Merge PEQ and FIR Filters
-1.  For each Audio Channel test whether a PEQ Filter and FIR Filter have been applied
-1.   if there is no filter of either type for the Channel then the Audio Processor convolver impulse should be empty
-1.   if there is a PEQ filter but no FIR Filter then the PEQ Filter will be saved as the Channel Impulse for use in the Audio Processor convolver 
-1.   if there is a FIR filter but no PEQ Filter then the FIR Filter will be saved as the Channel Impulse for use in the Audio Processor convolver 
-1.   if there are both filters present, then the FIR Filter will be convolved with the PEQ Filter and the merged filter will be saved as the Channel Impulse for use in the Audio Processor convolver 
+1. create a PEQ Filter object for each channel
+1. create a convolver object for each channel
+1. read the DSP Configuration and get the PEQ Filters
+> 1.   if there is only 1 PEQ Filter and 2 or more Audio Channels then apply the PEQ filter to Channels 1 & 2
+> 1.   otherwise map each PEQ Filter to its corresponding Audio Channel - stop the mapping when the max number of Audio Channels or PEQ Filters is reached
+> 1.   NB the same logic should be used for channel specific delay or gain (balance)
+1. Apply the FIR filter
+> 1. if there is only one FIR filter and it is a mono file and 2 or more Audio Channels then apply the FIR filter to Channels 1 & 2
+> 1. if there is only one FIR filter and it is a stereo file and only 1 Audio Channels then apply the Left FIR filter to Channel 1
+> 1. if there is only one FIR filter and it is a stereo file and 2 or more Audio Channels then apply the Left FIR filter to Channels 1 & Right to Channel2
+> 1. otherwise map each FIR Filter to its corresponding Audio Channel - stop the mapping when the max number of Audio Channels or FIR Filters is reached
+1. Merge PEQ and FIR Filters
+1. > For each Audio Channel test whether a PEQ Filter and FIR Filter have been applied
+> > 1. if there is no filter of either type for the Channel then the Audio Processor convolver impulse should be empty
+> > 1. if there is a PEQ filter but no FIR Filter then the PEQ Filter will be saved as the Channel Impulse for use in the Audio Processor convolver 
+> > 1. if there is a FIR filter but no PEQ Filter then the FIR Filter will be saved as the Channel Impulse for use in the Audio Processor convolver 
+> > 1. if there are both filters present, then the FIR Filter will be convolved with the PEQ Filter and the merged filter will be saved as the Channel Impulse for use in the Audio Processor convolver 
 
 
 
