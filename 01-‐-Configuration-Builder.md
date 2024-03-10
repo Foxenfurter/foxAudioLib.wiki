@@ -48,12 +48,6 @@ Step
 > 1.   if there is only 1 PEQ Filter and 2 or more Audio Channels then apply the PEQ filter to Channels 1 & 2
 > 1.   otherwise map each PEQ Filter to its corresponding Audio Channel - stop the mapping when the max number of Audio Channels or PEQ Filters is reached
 > 1.   NB the same logic should be used for channel specific delay or gain (balance)
-1. Apply the FIR filter
-> 1. if there is only one FIR filter and it is a mono file and 2 or more Audio Channels then apply the FIR filter to Channels 1 & 2
-> 1. if there is only one FIR filter and it is a stereo file and only 1 Audio Channels then apply the Left FIR filter to Channel 1
-> 1. if there is only one FIR filter and it is a stereo file and 2 or more Audio Channels then apply the Left FIR filter to Channels 1 & Right to Channel2
-> 1. otherwise map each FIR Filter to its corresponding Audio Channel - stop the mapping when the max number of Audio Channels or FIR Filters is reached
-
 ```mermaid
 graph LR
 A[Pre-Requisites] --> B{Channels Known, FIR Resampled}
@@ -64,6 +58,17 @@ E --> G{Map PEQ to each Channel, Max of Channels or PEQs}
 C & D --> H{Read DSP Config, Get PEQ Filters}
 H --> E
 F & G --> I{Apply FIR Filter}
+```
+
+
+1. Apply the FIR filter
+> 1. if there is only one FIR filter and it is a mono file and 2 or more Audio Channels then apply the FIR filter to Channels 1 & 2
+> 1. if there is only one FIR filter and it is a stereo file and only 1 Audio Channels then apply the Left FIR filter to Channel 1
+> 1. if there is only one FIR filter and it is a stereo file and 2 or more Audio Channels then apply the Left FIR filter to Channels 1 & Right to Channel2
+> 1. otherwise map each FIR Filter to its corresponding Audio Channel - stop the mapping when the max number of Audio Channels or FIR Filters is reached
+
+
+```mermaid
 J[1 FIR, Mono, 2+ Channels] --> K{FIR to Channels 1 & 2}
 L[1 FIR, Stereo, 1 Channel] --> M{Left FIR to Channel 1}
 N[1 FIR, Stereo, 2+ Channels] --> O{Left FIR to Channels 1 & Right to 2}
