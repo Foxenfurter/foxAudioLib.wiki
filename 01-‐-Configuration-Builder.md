@@ -76,6 +76,68 @@ N[1 FIR, Stereo, 2+ Channels] --> O{Left FIR to Channels 1 & Right to 2}
 J & L & N --> P{Map FIR to Channels, Max of Channels or FIRs}
 K & M & O --> Q{Merge PEQ & FIR Filters}
 ```
+or as a state diagram...
+
+```mermaid 
+stateDiagram-v2
+A:Pre-Requisites
+note left of A
+  Channels Known and 
+  input FIR Resampled
+end note
+[*] --> A
+state fork_state <<fork>>
+A --> fork_state 
+B:Create-PEQ
+note left of  B
+  Create 1 PEQ Filter 
+  Impulse per Channel
+end note
+fork_state --> B
+C:Create-Convolver
+note left of C
+    Create 1 Convolver 
+    per Channel
+end note
+fork_state --> C
+
+state join_state <<join>>
+B --> join_state
+C --> join_state
+D:Get-Filters
+note left of D
+    Read DSP Config 
+    and Get PEQ Filters
+end note
+
+join_state --> D
+
+state fork_proc <<fork>>
+D --> fork_proc
+E:Single-PEQ
+note left of E
+    PEQ to Channels 1 & 2
+end note
+fork_proc --> E
+
+F:Multiple-PEQ
+note left of F
+    Map PEQ to each Channel, 
+    Max of Channels or PEQs
+end note
+
+fork_proc --> F
+
+state join_proc <<join>>
+
+E --> join_proc
+F --> join_proc
+note left of join_proc
+ Ready to apply 
+ FIR Filter
+end note
+join_proc  --> [*]
+```
 
 
 
