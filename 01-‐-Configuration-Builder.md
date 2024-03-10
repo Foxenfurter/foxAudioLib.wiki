@@ -69,6 +69,7 @@ F & G --> I{Apply FIR Filter}
 
 
 ```mermaid
+graph LR
 J[1 FIR, Mono, 2+ Channels] --> K{FIR to Channels 1 & 2}
 L[1 FIR, Stereo, 1 Channel] --> M{Left FIR to Channel 1}
 N[1 FIR, Stereo, 2+ Channels] --> O{Left FIR to Channels 1 & Right to 2}
