@@ -49,15 +49,21 @@ Step
 > 1.   otherwise map each PEQ Filter to its corresponding Audio Channel - stop the mapping when the max number of Audio Channels or PEQ Filters is reached
 > 1.   NB the same logic should be used for channel specific delay or gain (balance)
 ```mermaid
-graph LR
-A[Pre-Requisites] --> B{Channels Known, FIR Resampled}
-B --> C{Create PEQ per Channel}
-B --> D{Create Convolver per Channel}
-E[1 PEQ, 2+ Channels] --> F{PEQ to Channels 1 & 2}
-E --> G{Map PEQ to each Channel, Max of Channels or PEQs}
-C & D --> H{Read DSP Config, Get PEQ Filters}
-H --> E
-F & G --> I{Apply FIR Filter}
+graph TB
+A(Pre-Requisites) --> B[Channels Known, 
+FIR Resampled]
+B --> C[Create PEQ 
+per Channel]
+B --> D[Create Convolver 
+per Channel]
+C & D --> H[Read DSP Config, 
+Get PEQ Filters]
+H--1 PEQ Impulse 
+and 2+ Channels --> F[PEQ to Channels 1 & 2]
+H --Default--> G[Map PEQ to each Channel, Max of Channels or PEQs]
+
+
+F & G --> I(Apply FIR Filter)
 ```
 or as a state diagram...
 
