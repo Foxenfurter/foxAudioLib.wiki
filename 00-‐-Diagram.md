@@ -14,3 +14,18 @@ N[1 FIR, Stereo, 2+ Channels] --> O{Left FIR to Channels 1 & Right to 2}
 J & L & N --> P{Map FIR to Channels, Max of Channels or FIRs}
 K & M & O --> Q{Merge PEQ & FIR Filters}
 ```
+
+``` mermaid
+graph LR
+A[Channel Test] --> B{No Filter}
+B --> C{Empty Impulse}
+A --> D{PEQ Filter Only}
+D --> E{PEQ Impulse}
+A --> F{FIR Filter Only}
+F --> G{FIR Impulse}
+A --> H{PEQ & FIR Filter}
+H --> I{Convolve Filters, Merged Impulse}
+C | E | G | I --> J{Channel Impulse}
+J --> K{Audio Processor Convolver}
+```
+
