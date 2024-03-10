@@ -60,7 +60,9 @@ C & D --> H[Read DSP Config,
 Get PEQ Filters]
 H--1 PEQ Impulse 
 and 2+ Channels --> F[PEQ to Channels 1 & 2]
-H --Default--> G[Map PEQ to each Channel, Max of Channels or PEQs]
+H --Default--> G[Map PEQ to each Channel 
+for Max of 
+Channels or PEQs]
 
 
 F & G --> I(Apply FIR Filter)
