@@ -53,6 +53,26 @@ Step
 > 1. if there is only one FIR filter and it is a stereo file and only 1 Audio Channels then apply the Left FIR filter to Channel 1
 > 1. if there is only one FIR filter and it is a stereo file and 2 or more Audio Channels then apply the Left FIR filter to Channels 1 & Right to Channel2
 > 1. otherwise map each FIR Filter to its corresponding Audio Channel - stop the mapping when the max number of Audio Channels or FIR Filters is reached
+
+```mermaid
+graph LR
+A[Pre-Requisites] --> B{Channels Known, FIR Resampled}
+B --> C{Create PEQ per Channel}
+B --> D{Create Convolver per Channel}
+E[1 PEQ, 2+ Channels] --> F{PEQ to Channels 1 & 2}
+E --> G{Map PEQ to Channels (Max Channels/PEQs)}
+C & D --> H{Read DSP Config, Get PEQ Filters}
+H --> E
+F | G --> I{Apply FIR Filter}
+J[1 FIR, Mono, 2+ Channels] --> K{FIR to Channels 1 & 2}
+L[1 FIR, Stereo, 1 Channel] --> M{Left FIR to Channel 1}
+N[1 FIR, Stereo, 2+ Channels] --> O{Left FIR to Channels 1 & Right to 2}
+J | L | N --> P{Map FIR to Channels (Max Channels/FIRs)}
+K | M | O --> Q{Merge PEQ & FIR Filters}
+```
+
+
+
 1. Merge PEQ and FIR Filters
 > 1. For each Audio Channel test whether a PEQ Filter and FIR Filter have been applied
 > 1. if there is no filter of either type for the Channel then the Audio Processor convolver impulse should be empty
