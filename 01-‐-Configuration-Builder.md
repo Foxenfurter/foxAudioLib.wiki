@@ -80,6 +80,20 @@ K & M & O --> Q{Merge PEQ & FIR Filters}
 > 1. if there is a FIR filter but no PEQ Filter then the FIR Filter will be saved as the Channel Impulse for use in the Audio Processor convolver 
 > 1. if there are both filters present, then the FIR Filter will be convolved with the PEQ Filter and the merged filter will be saved as the Channel Impulse for use in the Audio Processor convolver 
 
+``` mermaid
+graph LR
+A[Channel Test] --> B{No Filter}
+B --> C{Empty Impulse}
+A --> D{PEQ Filter Only}
+D --> E{PEQ Impulse}
+A --> F{FIR Filter Only}
+F --> G{FIR Impulse}
+A --> H{PEQ & FIR Filter}
+H --> I{Convolve Filters, Merged Impulse}
+C | E | G | I --> J{Channel Impulse}
+J --> K{Audio Processor Convolver}
+```
+
 
 
 
