@@ -132,11 +132,19 @@ join_proc  --> [*]
 
 ```mermaid
 graph LR
-J[1 FIR, Mono, 2+ Channels] --> K{FIR to Channels 1 & 2}
-L[1 FIR, Stereo, 1 Channel] --> M{Left FIR to Channel 1}
-N[1 FIR, Stereo, 2+ Channels] --> O{Left FIR to Channels 1 & Right to 2}
-J & L & N --> P{Map FIR to Channels, Max of Channels or FIRs}
-K & M & O --> Q{Merge PEQ & FIR Filters}
+A(START)
+J[Mono FIR & 
+2+ Signal Channels] --> K{FIR to Channels 1 & 2}
+L[Stereo FIR & 
+1 Signal Channel] --> M{Left FIR to Channel 1}
+N[Stereo FIR & 
+2+ Signal Channels] --> O{Left FIR to Channels 1 & Right to 2}
+P[2 + FIR & 
+2+ Signal Channels] --> Q{Map each FIR to sigal Channel}
+A --> J & L & N & P
+K & M & O & Q --> R{Merge PEQ & FIR Filters}
+R --> X(END)
+
 ```
 
 
