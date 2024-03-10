@@ -60,7 +60,7 @@ A[Pre-Requisites] --> B{Channels Known, FIR Resampled}
 B --> C{Create PEQ per Channel}
 B --> D{Create Convolver per Channel}
 E[1 PEQ, 2+ Channels] --> F{PEQ to Channels 1 & 2}
-E --> G{Map PEQ to Channels (Max Channels/PEQs)}
+E --> G{Map PEQ to each Channel (Max Channels/PEQs)}
 C & D --> H{Read DSP Config, Get PEQ Filters}
 H --> E
 F | G --> I{Apply FIR Filter}
