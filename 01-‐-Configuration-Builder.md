@@ -90,7 +90,7 @@ A --> F{FIR Filter Only}
 F --> G{FIR Impulse}
 A --> H{PEQ & FIR Filter}
 H --> I{Convolve Filters, Merged Impulse}
-C | E | G | I --> J{Channel Impulse}
+C & E & G & I --> J{Channel Impulse}
 J --> K{Audio Processor Convolver}
 ```
 
