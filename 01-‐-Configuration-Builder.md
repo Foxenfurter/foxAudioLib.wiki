@@ -65,69 +65,6 @@ H --Default--> G[Map PEQ to each Channel, Max of Channels or PEQs]
 
 F & G --> I(Apply FIR Filter)
 ```
-or as a state diagram...
-
-```mermaid 
-stateDiagram-v2
-A:Pre-Requisites
-note left of A
-  Channels Known and 
-  input FIR Resampled
-end note
-[*] --> A
-state fork_state <<fork>>
-A --> fork_state 
-B:Create-PEQ
-note left of  B
-  Create 1 PEQ Filter 
-  Impulse per Channel
-end note
-fork_state --> B
-C:Create-Convolver
-note left of C
-    Create 1 Convolver 
-    per Channel
-end note
-fork_state --> C
-
-state join_state <<join>>
-B --> join_state
-C --> join_state
-D:Get-Filters
-note left of D
-    Read DSP Config 
-    and Get PEQ Filters
-end note
-
-join_state --> D
-
-state fork_proc <<fork>>
-D --> fork_proc
-E:Single-PEQ
-note left of E
-    PEQ to Channels 1 & 2
-end note
-fork_proc --> E
-
-F:Multiple-PEQ
-note left of F
-    Map PEQ to each Channel, 
-    Max of Channels or PEQs
-end note
-
-fork_proc --> F
-
-state join_proc <<join>>
-
-E --> join_proc
-F --> join_proc
-note left of join_proc
- Ready to apply 
- FIR Filter
-end note
-join_proc  --> [*]
-```
-
 
 1. Apply the FIR filter
 > 1. if there is only one FIR filter and it is a mono file and 2 or more Audio Channels then apply the FIR filter to Channels 1 & 2
@@ -172,17 +109,20 @@ K & M & O & Q --> R[Merge PEQ & FIR Filters]
 > 1. if there are both filters present, then the FIR Filter will be convolved with the PEQ Filter and the merged filter will be saved as the Channel Impulse for use in the Audio Processor convolver 
 
 ``` mermaid
-graph LR
-A[Channel Test] --> B{No Filter}
-B --> C{Empty Impulse}
-A --> D{PEQ Filter Only}
-D --> E{PEQ Impulse}
-A --> F{FIR Filter Only}
-F --> G{FIR Impulse}
-A --> H{PEQ & FIR Filter}
-H --> I{Convolve Filters, Merged Impulse}
-C & E & G & I --> J{Channel Impulse}
-J --> K{Audio Processor Convolver}
+graph TB
+B(From Apply FIR Filter) --> A
+
+A[Check filter for Each 
+Channel] --No Filter--> C[Empty Impulse]
+A --PEQ Filter Only --> E[PEQ Impulse]
+A --FIR Filter Only --> G[FIR Impulse]
+A --PEQ & FIR Filter --> I[Convolve Filters 
+to 
+Merged Impulse]
+C & E & G & I --> J[save 
+Processor Impulse]
+J --> K(Ready to run 
+Audio Processor Convolver)
 ```
 
 
