@@ -1,15 +1,15 @@
-Overlap-Save Convolution Method Explained (Corrected):
+# Overlap-Save Convolution Method
 
 This method efficiently computes the convolution of a long signal (input data) with a shorter filter (impulse response). Here's a breakdown of the process, addressing the element handling:
 
-Lengths:
+## Lengths
 
 L (Length of Output): This is the desired length of the final result after convolution.
 M (Filter Length): This is the number of elements in the filter (impulse response).
 N (Block Size): This is a combined length specifically chosen for this method. It's calculated as L + M - 1.
 Steps:
 
-Data Blocking:
+## Data Blocking
 
 The input data is chopped into smaller, overlapping blocks of size N.
 Each block overlaps with the previous block by M-1 elements. To achieve this overlap, the last M-1 elements of the previous block are appended to the beginning of the current block.
