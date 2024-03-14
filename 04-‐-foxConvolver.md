@@ -40,3 +40,40 @@ It breaks down the problem into smaller, manageable chunks.
 Key Point:
 
 We discard the first M-1 elements of the IDFT result due to aliasing, and we keep the last M-1 elements for overlap in the next block.
+
+# Practical Considerations
+I have now got this working - albeit on a test rig.
+The idea is the we are trying to simulate the behaviour of the convolver running against one single signal file instead of it being broken into chunks.
+The issue is that at the boundaries of the signal blocks, the convolution calculation will be incomplete - hence we need to add in some additional signal.
+To do this we can pre-compute an ideal length for the signalblock to be used within the convolution and the size of the overlap we want.
+given a filter impulse of size M we calculate the ideal length L to be NextPowerof2 of ( M * 2 ) - I think 2 is abritrary but we need a multiple of the impulse
+We can now create a zero padded impulse of length L and run it through FFT and save this away for each convolution we want to run. (i.e. convert the impulse to complex number, fill in the first part of the padded impulse with the result and pad the remaining space with zeros)
+
+The overlap size is pre-computed to be M-1 
+
+Create an empty overlap this will be of using the pre-calculated overlap length and will be stored as a complex number. The overlap should not be zero padded
+
+We can now calculate the signal Block Length (N) - this is the length of the block that we want to send into the Convolver. As we are going to be adding an overlap each time - we want the signal Block to be the ideal length L - overlap length - so N = L - M - 1
+
+The Overlap Save will be written as a wrapper around a standard convolution process, which will ingest complex numbers as input.
+We do not know in advance how long the signal block will be so we will use a read buffer and a swap buffer to ensure that signalBlocks are the correct length for the convolver. Given that we can do this..
+## Block processing
+load a signal block of length N
+create a virtual signal block by joining the overlap and the incoming signal together (overlap first)
+convert the virtual signal block to a complex number
+save the next overlap (for the next iteration) by copying data from the end of the complex signal starting from point N. 
+fft the complex signal and then convolve this with the fft of the impulse
+inverse fft the result
+convert the result from complex back to float
+output the tail end of the result ( start position m-1: end position L )
+**repeat for all blocks**
+
+NB we may be left with a leftover tail that we need for gapless etc. This will be handled separately
+
+ 
+
+
+
+
+
+
