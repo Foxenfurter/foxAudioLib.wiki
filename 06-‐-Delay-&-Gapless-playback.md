@@ -13,7 +13,27 @@ The order in which the tails are loaded should reflect the order that they were 
 
 When to use delay.
 Delay is used to correct for issues with speaker placement it is not a sound effect. So we only need to use delay if there is a placement issue and the correction filters do not have time correction.
-REW and other correction software apparently correct for timing errors in the wav FIR filters that they create. So we need users to be aware of this. It may be possible to check the impulses for delayed channels as they are imported - we would need to search for peak level and record the offset. If the channels have an offset of the peak then delays are likely built in. We can therefore throw a warning if the impulse has an offset between channels and there is a delay filter.
 
+
+REW and other correction software apparently correct for timing errors in the wav FIR filters that they create. So we need users to be aware of this. It may be possible to check the impulses for delayed channels as they are imported - we would need to search for peak level and record the offset. If the channels have an offset of the peak then delays are likely built in. We can therefore throw a warning if the impulse has an offset between channels and there is a delay filter.
+## Sampled Code
+
+`maxGain, peakSample := calculateMaxGain(audioData)`
+`if peakSample != -1 {`
+    `fmt.Printf("Peak of %.2f at sample %d (%.2fms @48kHz)\n", `
+        `maxGain, peakSample, float64(peakSample)/48.0)`
+`} else {`
+    `fmt.Println("No valid audio data")`
+`}`
+`To handle multiple channels:`
+
+`go`
+`Copy`
+`func processImpulse(impulse [][]float64) {`
+    `for ch, data := range impulse {`
+        `max, pos := calculateMaxGain(data)`
+        `fmt.Printf("Channel %d: Peak %.2f at sample %d\n", ch, max, pos)`
+    `}`
+`}`
 
  
